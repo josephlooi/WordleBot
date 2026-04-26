@@ -1,0 +1,59 @@
+## WORDLE BOT
+
+c -> number of words matched by combo
+N -> total number of possible answers = sum(c)
+I -> bits of information
+
+p_guess = c/N
+p_guess = (1/2)^I
+
+c/N = (1/2)^I
+N/c = 2^I /1
+N/c = 2^I
+  I = log2(N/c)
+
+E -> expected entropy reduction
+E = sum(p_guess × I)
+E = sum(c/N × log2(N/c))
+E = sum(c/N × (log2(N) -  log2(c)))
+E = sum(c/N × log2(N) - c/N × log2(c))
+E = sum(c/N × log2(N)) - sum(c/N × log2(c))
+E = log2(N) × sum(c)/N - sum(c/N × ln(c)/ln(2))
+E = log2(N) × N/N - sum(c×ln(c) / Nln(2))
+E = log2(N) - sum(c×ln(c)) / Nln(2)
+
+TE -> total entropy of the answer space
+TE = log2(N)
+
+p = 1 / N
+probabilty of winning now + probabilty of winning later × expected number of guesses
+score = p + (1-p)(1 + func(TE-E))
+score = p + (1-p) + (1-p) × func(TE-E)
+score = 1 + (1-p) × func(TE-E)
+score = func(TE-E) × (1 - 1/N) + 1
+
+TE - E = log2(N) - (log2(N) - sum(c×ln(c)) / Nln(2))
+TE - E = log2(N) - log2(N) + sum(c×ln(c)) / Nln(2)
+TE - E = sum(c×ln(c)) / Nln(2)
+
+func(x) = s×ln(x/2 + 1) + 1  # helped from yt video
+func(TE-E) = s×ln((TE-E)/2 + 1) + 1
+func(TE-E) = s×ln(sum(c×ln(c)) / Nln(2) / 2 + 1) + 1
+func(TE-E) = s×ln(sum(c×ln(c)) / 2Nln(2) + 1) + 1
+func(TE-E) = s×ln(sum(c×ln(c)) / 2Nln(2) + 2Nln(2)/2Nln(2)) + 1
+func(TE-E) = s×ln( (sum(c×ln(c)) + 2Nln(2)) / 2Nln(2) ) + 1
+func(TE-E) = s×ln( sum(c×ln(c)) + 2Nln(2) ) - s×ln(2Nln(2)) + 1
+func(TE-E) = s×ln( sum(c×ln(c)) + Nln(4) ) - (s×ln(Nln(4)) - 1)
+
+score = func(TE-E) × (1 - 1/N) + 1
+
+If word does not provide any value, E = 0:
+E = log2(N) - sum(c×ln(c)) / Nln(2)
+0 = log2(N) - sum(c×ln(c)) / Nln(2)
+sum(c×ln(c)) / Nln(2) = log2(N)
+sum(c×ln(c)) = log2(N) × Nln(2)
+sum(c×ln(c)) = ln(N)/ln(2) × Nln(2)
+sum(c×ln(c)) = ln(N) × N
+sum(c×ln(c)) = N×ln(N)
+
+the only possible way for this equation to be true, is if one of the c = N, and all other c = 0

@@ -1,0 +1,6 @@
+#include "ansi_codes.h"
+#include "control.h"
+#include "counter.h"
+#include "lookup_words.h"
+#include "word.h"
+#include "word_data_struct.h"
